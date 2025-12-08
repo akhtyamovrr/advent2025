@@ -1,4 +1,7 @@
-use crate::{advent_1::advent_1::{Advent1, solve}, advent_2::advent_2::{Advent2, solve_1}};
+use crate::{
+    advent_1::advent_1::{Advent1, solve},
+    advent_2::advent_2::{Advent2, solve_advent_2},
+};
 
 mod advent_1;
 mod advent_2;
@@ -6,9 +9,9 @@ mod advent_2;
 fn main() {
     // let advent_1 = Advent1::new("/Users/akhtyamovrr/dev/advent2025/src/advent_1/input");
     // println!("Advent1: {}", solve(&advent_1));
-    
+
     let advent_2 = Advent2::new("/Users/akhtyamovrr/dev/advent2025/src/advent_2/input");
-    println!("{}", solve_1(&advent_2));
+    println!("{}", solve_advent_2(&advent_2));
 }
 
 // use std::rc::Rc;

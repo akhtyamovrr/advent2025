@@ -21,7 +21,7 @@ struct Range {
     to: u64,
 }
 
-pub fn solve_1(advent: &Advent2) -> u64 {
+pub fn solve_advent_2(advent: &Advent2) -> u64 {
     let ranges = parse_ranges(&advent.file_name);
 
     let mut result = 0;
@@ -64,31 +64,48 @@ fn parse_ranges(file_name: &str) -> Vec<Range> {
 }
 
 fn is_generated(number: u64) -> bool {
-    let string_value = number.to_string();
-    let len = string_value.len();
+    let string_value: String = number.to_string();
 
-    if len < 2 || len % 2 == 1 {
-        return false;
+    is_multi_substrings(&string_value)
+}
+
+fn is_multi_substrings(value: &str) -> bool {
+    let len = value.len();
+    let max_window_size = value.len() / 2;
+
+    for window_size in 1..=max_window_size {
+        if !len.is_multiple_of(window_size) {
+            continue;
+        }
+
+        let repeats = len / window_size;
+
+        let expected = value[0..window_size].repeat(repeats);
+        if expected == value {
+            return true;
+        }
     }
 
-    let middle = len / 2;
-
-    if string_value[0..middle] == string_value[middle..len] {
-        return true;
-    }
     false
 }
 
 #[cfg(test)]
 mod test {
-    use crate::advent_2::advent_2::{Advent2, solve_1};
+    use crate::advent_2::advent_2::{Advent2, is_multi_substrings, solve_advent_2};
 
     #[test]
     fn test() {
         let path = "/Users/akhtyamovrr/dev/advent2025/src/advent_2/test";
         let advent = Advent2::new(path);
 
-        let actual = solve_1(&advent);
-        assert_eq!(1227775554, actual);
+        let actual = solve_advent_2(&advent);
+        assert_eq!(4174379265, actual);
+    }
+
+    #[test]
+    fn test_multi_substrings() {
+        assert!(is_multi_substrings("22"));
+        assert!(is_multi_substrings("1111111"));
+        assert!(is_multi_substrings("123123123"));
     }
 }
