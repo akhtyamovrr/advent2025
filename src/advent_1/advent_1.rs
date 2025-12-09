@@ -46,7 +46,7 @@ pub fn solve(advent: &Advent1) -> i32 {
 
     let val = current_node.borrow().value;
     println!("Initial point: {}", val);
-    
+
     // read input file
     let file = File::open(advent.file_name.clone()).unwrap();
     let reader = BufReader::new(file);
@@ -56,18 +56,7 @@ pub fn solve(advent: &Advent1) -> i32 {
         // Handle potential errors for each line
         let line = line_result.unwrap();
 
-        // let current_diff = parse_line(&line) % 100;
-        // current += current_diff;
-        // current = if current < 0 {
-        //     100 + current
-        // } else {
-        //     current % 100
-        // };
-        // // println!("{}", current);
-        // if current == 0 {
-        //     password += 1;
-        // }
-        let mut crossings = 0;
+        let crossings: i32;
         (current_node, crossings) = process_line(&line, current_node);
         password += crossings;
     }
@@ -112,9 +101,7 @@ fn process_line(line: &str, mut node: Rc<RefCell<Node>>) -> (Rc<RefCell<Node>>, 
                 // Borrow only long enough to read `next`, then drop it immediately
                 node.borrow().next.as_ref().unwrap().clone()
             }
-            Direction::Back => {
-                node.borrow().prev.as_ref().unwrap().clone()
-            }
+            Direction::Back => node.borrow().prev.as_ref().unwrap().clone(),
         };
 
         if node.borrow().value == 0 {
@@ -123,8 +110,6 @@ fn process_line(line: &str, mut node: Rc<RefCell<Node>>) -> (Rc<RefCell<Node>>, 
     }
 
     (node, zero_cross_counter)
-
-    
 }
 
 enum Direction {
